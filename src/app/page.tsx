@@ -2,9 +2,9 @@ import { Navbar } from "@/components/Navbar";
 import { ProjectCard } from "@/components/ProjectCard";
 import {
   ENGINEERING_PILLARS,
+  EXPERIENCES,
   PROFILE,
   PROJECTS,
-  STACK_GROUPS,
 } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -15,17 +15,9 @@ export default function HomePage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
         {/* Hero */}
         <section aria-labelledby="hero-heading" className="pb-14 sm:pb-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-ink-secondary">
-            <span
-              className="inline-block size-2 rounded-full bg-emerald"
-              aria-hidden="true"
-            />
-            <span>{PROFILE.role} · Open to opportunities</span>
-          </div>
-
           <h1
             id="hero-heading"
-            className="hero-title mt-5 font-serif font-semibold tracking-tight text-ink"
+            className="hero-title font-serif font-semibold tracking-tight text-ink"
           >
             {PROFILE.headline}
           </h1>
@@ -95,6 +87,53 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Experience */}
+        <section
+          id="experience"
+          aria-labelledby="experience-heading"
+          className="scroll-mt-24 border-t border-line py-14 sm:py-16"
+        >
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
+            Background
+          </p>
+          <h2
+            id="experience-heading"
+            className="section-title mt-1.5 font-serif font-semibold tracking-tight text-ink"
+          >
+            Experience
+          </h2>
+
+          <div className="mt-8 space-y-4">
+            {EXPERIENCES.map((exp) => (
+              <article
+                key={`${exp.company}-${exp.period}`}
+                className="rounded-xl border border-line bg-surface p-6"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif text-xl font-semibold text-ink">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-0.5 text-sm font-medium text-ink-secondary">
+                      {exp.company} · {exp.type}
+                    </p>
+                  </div>
+                  <div className="font-mono text-xs text-ink-muted">
+                    <span>{exp.period}</span>
+                    <span className="mx-1.5" aria-hidden="true">
+                      ·
+                    </span>
+                    <span>{exp.location}</span>
+                  </div>
+                </div>
+                <p className="prose-pretty mt-3 text-sm leading-relaxed text-ink-secondary">
+                  {exp.summary}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Engineering Approach */}
         <section
           id="approach"
@@ -131,46 +170,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Tech Stack */}
-        <section
-          id="stack"
-          aria-labelledby="stack-heading"
-          className="scroll-mt-24 border-t border-line py-14 sm:py-16"
-        >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-            Capabilities
-          </p>
-          <h2
-            id="stack-heading"
-            className="section-title mt-1.5 font-serif font-semibold tracking-tight text-ink"
-          >
-            Core Technologies
-          </h2>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {STACK_GROUPS.map((group) => (
-              <div
-                key={group.label}
-                className="rounded-xl border border-line bg-surface p-6"
-              >
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  {group.label}
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-md border border-line bg-canvas px-2.5 py-1 font-mono text-xs font-medium text-ink-secondary"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* Contact */}
         <section
           id="contact"
@@ -188,7 +187,7 @@ export default function HomePage() {
               Let&apos;s build something useful.
             </h2>
             <p className="prose-pretty mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
-              Available for web development collaborations, full-stack TypeScript/Next.js or Laravel builds, and software engineering roles.
+              Feel free to reach out for collaborations, feedback on my projects, or web development opportunities.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
