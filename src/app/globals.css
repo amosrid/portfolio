@@ -103,10 +103,10 @@ body {
 }
 
 @supports (grid-template-rows: subgrid) {
-  @media (min-width: 68rem) {
+  @media (min-width: 48rem) {
     .projects-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      grid-template-rows: auto auto 1fr auto auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto auto 1fr auto auto);
     }
 
     .project-card {

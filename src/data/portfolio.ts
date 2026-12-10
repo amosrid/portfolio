@@ -19,6 +19,7 @@ export interface ExperienceItem {
   period: string;
   location: string;
   summary: string;
+  responsibilities: string[];
 }
 
 export const PROFILE = {
@@ -78,6 +79,31 @@ export const PROJECTS: ProjectItem[] = [
       "Built as a college thesis (skripsi) single-admin operational system with clear financial boundaries, seedable demo data, and PHPUnit test coverage.",
   },
   {
+    id: "jurnal-belajar-bahasa",
+    title: "Jurnal Belajar Bahasa",
+    subtitle: "Personal Language Study & Vocabulary Log (xue-languanges)",
+    badge: "Personal Project · TypeScript",
+    pinned: false,
+    summary:
+      "A personal web app I built to record and organize my language-learning lessons — supporting English, Mandarin (real-time Hanzi-to-Pinyin), Japanese (Romaji), and custom languages with daily vocabulary targets and a streak tracker.",
+    highlights: [
+      "Built to systematically log daily language study reflections (auto-saved) alongside structured vocabulary entries and bulk quick-input.",
+      "Real-time Hanzi to toned Pinyin conversion using pinyin-pro, plus daily vocab target checks and Duolingo-style streak tracking.",
+      "Supports Supabase (PostgreSQL, Auth, RLS, and RPC migrations) while automatically falling back to Local Mode (localStorage) when offline or unconfigured.",
+    ],
+    stack: [
+      "TypeScript",
+      "React 19",
+      "Vite",
+      "pinyin-pro",
+      "Supabase",
+      "Vitest",
+    ],
+    repoUrl: "https://github.com/amosrid/Jurnal-belajar-bahasa",
+    architectureNote:
+      "Combines client-side phonetic tooling and localStorage persistence with structured Supabase SQL migrations so I can log language lessons anywhere.",
+  },
+  {
     id: "wp-deepseek-chatbot",
     title: "WP DeepSeek AI Chatbot",
     subtitle: "Mini Project · Internship Plugin Experiment",
@@ -104,24 +130,12 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Jan 2025 – Apr 2025 · 4 mos",
     location: "On-site",
     summary:
-      "Gained hands-on web development experience on-site and explored building a working WordPress AI chatbot plugin (WP DeepSeek AI Chatbot) as an experimental prototype.",
-  },
-];
-
-export const ENGINEERING_PILLARS = [
-  {
-    title: "Practical Domain Modeling",
-    description:
-      "Translating messy real-world workflows — like consignment returns, raw material recipes, and spaced-repetition intervals — into predictable data rules.",
-  },
-  {
-    title: "Resilient, Local-First UX",
-    description:
-      "Designing interfaces that stay responsive and useful without heavy dependencies, using native browser APIs, clear fallbacks, and accessible semantics.",
-  },
-  {
-    title: "Tested & Maintainable Delivery",
-    description:
-      "Backing core business logic with automated checks (PHPUnit, node:test) and clean separation between profile summaries, codebases, and live deployments.",
+      "Worked on-site building and optimizing WordPress company pages while exploring custom plugin development.",
+    responsibilities: [
+      "Designed and built responsive WordPress page layouts using Divi.",
+      "Implemented on-page SEO optimizations to improve search visibility and page structure.",
+      "Diagnosed and reduced heavy page lag and loading delays so websites opened faster and more smoothly.",
+      "Experimented with building a working WordPress AI chatbot plugin (WP DeepSeek AI Chatbot) as an internal prototype.",
+    ],
   },
 ];

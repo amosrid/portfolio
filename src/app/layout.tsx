@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Portfolio of Amos Priyadi (@amosrid)",
   description:
-    "Personal projects, college thesis work, and mini case studies by Amos Priyadi — featuring IELTS GO, Konsinyasi UMKM, and WP DeepSeek AI Chatbot.",
+    "Personal projects, college thesis work, and mini case studies by Amos Priyadi — featuring IELTS GO, Konsinyasi UMKM, Jurnal Belajar Bahasa, and WP DeepSeek AI Chatbot.",
 };
 
 const THEME_INIT_SCRIPT = `

@@ -1,11 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { ProjectCard } from "@/components/ProjectCard";
-import {
-  ENGINEERING_PILLARS,
-  EXPERIENCES,
-  PROFILE,
-  PROJECTS,
-} from "@/data/portfolio";
+import { EXPERIENCES, PROFILE, PROJECTS } from "@/data/portfolio";
 
 export default function HomePage() {
   return (
@@ -67,7 +62,7 @@ export default function HomePage() {
                 id="projects-heading"
                 className="section-title mt-1.5 font-serif font-semibold tracking-tight text-ink"
               >
-                Pinned Projects &amp; Builds
+                Projects &amp; Case Studies
               </h2>
             </div>
             <a
@@ -129,42 +124,16 @@ export default function HomePage() {
                 <p className="prose-pretty mt-3 text-sm leading-relaxed text-ink-secondary">
                   {exp.summary}
                 </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Engineering Approach */}
-        <section
-          id="approach"
-          aria-labelledby="approach-heading"
-          className="scroll-mt-24 border-t border-line py-14 sm:py-16"
-        >
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-accent">
-            How I Work
-          </p>
-          <h2
-            id="approach-heading"
-            className="section-title mt-1.5 font-serif font-semibold tracking-tight text-ink"
-          >
-            Engineering Principles
-          </h2>
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {ENGINEERING_PILLARS.map((pillar, index) => (
-              <article
-                key={pillar.title}
-                className="rounded-xl border border-line bg-surface p-6"
-              >
-                <p className="font-mono text-xs font-semibold text-ink-muted">
-                  0{index + 1}
-                </p>
-                <h3 className="mt-2 font-serif text-xl font-semibold text-ink">
-                  {pillar.title}
-                </h3>
-                <p className="prose-pretty mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {pillar.description}
-                </p>
+                <ul className="mt-3 space-y-1.5 text-sm text-ink-secondary">
+                  {exp.responsibilities.map((item) => (
+                    <li key={item} className="flex gap-2.5">
+                      <span className="mt-1 text-accent" aria-hidden="true">
+                        •
+                      </span>
+                      <span className="prose-pretty">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
