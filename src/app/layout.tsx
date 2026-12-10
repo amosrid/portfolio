@@ -18,6 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-amos-priyadi.vercel.app"),
   title: "Portfolio of Amos Priyadi (@amosrid)",
   description:
     "Personal projects, college thesis work, and mini case studies by Amos Priyadi — featuring IELTS GO, Konsinyasi UMKM, Jurnal Belajar Bahasa, and WP DeepSeek AI Chatbot.",
@@ -27,8 +28,7 @@ const THEME_INIT_SCRIPT = `
 (() => {
   try {
     const saved = localStorage.getItem("portfolio-theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (saved === "dark" || (!saved && prefersDark)) {
+    if (saved === "dark") {
       document.documentElement.classList.add("dark");
     }
   } catch {}
