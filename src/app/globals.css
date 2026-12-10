@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-canvas: #fbfbfa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --border-strong: #d1d5db;
+  --accent-indigo: #4338ca;
+  --accent-solid: #4338ca;
+  --accent-indigo-soft: #eef2ff;
+  --accent-emerald: #047857;
+  --accent-emerald-soft: #ecfdf5;
+}
+
+html.dark {
+  --bg-canvas: #0f1117;
+  --bg-surface: #161923;
+  --bg-subtle: #1e2230;
+  --text-primary: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1f293d;
+  --border-strong: #334155;
+  --accent-indigo: #818cf8;
+  --accent-solid: #4f46e5;
+  --accent-indigo-soft: rgba(99, 102, 241, 0.14);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(16, 185, 129, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-subtle: var(--bg-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent-indigo);
+  --color-accent-solid: var(--accent-solid);
+  --color-accent-soft: var(--accent-indigo-soft);
+  --color-emerald: var(--accent-emerald);
+  --color-emerald-soft: var(--accent-emerald-soft);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-block-size: 100dvh;
+  overflow-wrap: break-word;
+}
+
+/* Fluid editorial display sizing (max <= 2.5x min for WCAG 1.4.4 zoom) */
+.hero-title {
+  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.prose-pretty {
+  text-wrap: pretty;
+  max-inline-size: 65ch;
+}
+
+/* Subgrid-backed project grid for aligned card rows with graceful fallback */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  gap: 1rem;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 68rem) {
+    .projects-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr auto auto;
+    }
+
+    .project-card {
+      grid-row: span 5;
+      grid-template-rows: subgrid;
+    }
+  }
+}
+
+/* Native <dialog> modal backdrop and entry transition */
+dialog.case-dialog::backdrop {
+  background: rgba(15, 17, 23, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.case-dialog[open] {
+    animation: dialog-fade-in 0.18s ease-out;
+  }
+
+  @keyframes dialog-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-indigo);
+  outline-offset: 2px;
 }
