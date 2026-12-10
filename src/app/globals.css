@@ -73,8 +73,8 @@ body {
 
 /* Fluid editorial display sizing (max <= 2.5x min for WCAG 1.4.4 zoom) */
 .hero-title {
-  font-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.4rem);
+  line-height: 1.12;
   text-wrap: balance;
 }
 
@@ -89,30 +89,20 @@ body {
   max-inline-size: 65ch;
 }
 
-/* Subgrid-backed project grid for aligned card rows with graceful fallback */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem;
+/* Subtle hover zoom on project screenshots only when motion is allowed */
+.project-thumb {
+  transition: transform 0.35s ease;
 }
 
-.project-card {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: 1rem;
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .project-thumb {
+    transform: scale(1.025);
+  }
 }
 
-@supports (grid-template-rows: subgrid) {
-  @media (min-width: 48rem) {
-    .projects-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, auto auto 1fr auto auto);
-    }
-
-    .project-card {
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-    }
+@media (prefers-reduced-motion: reduce) {
+  .project-thumb {
+    transition: none;
   }
 }
 

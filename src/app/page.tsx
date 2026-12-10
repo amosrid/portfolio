@@ -9,7 +9,7 @@ export default function HomePage() {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-12 sm:px-8 sm:py-16">
         {/* Hero */}
-        <section aria-labelledby="hero-heading" className="pb-14 sm:pb-20">
+        <section aria-labelledby="hero-heading" className="pb-12 sm:pb-16">
           <h1
             id="hero-heading"
             className="hero-title font-serif font-semibold tracking-tight text-ink"
@@ -45,13 +45,34 @@ export default function HomePage() {
               LinkedIn ↗
             </a>
           </div>
+
+          <dl className="mt-10 grid grid-cols-2 gap-4 border-y border-line py-5 sm:grid-cols-3">
+            <div>
+              <dt className="font-mono text-xs text-ink-muted">Featured Work</dt>
+              <dd className="mt-1 font-serif text-lg font-semibold text-ink">
+                4 Projects
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-xs text-ink-muted">Live Web Apps</dt>
+              <dd className="mt-1 font-serif text-lg font-semibold text-ink">
+                2 Deployed
+              </dd>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <dt className="font-mono text-xs text-ink-muted">Categories</dt>
+              <dd className="mt-1 font-serif text-lg font-semibold text-ink">
+                Personal · Thesis · Internship
+              </dd>
+            </div>
+          </dl>
         </section>
 
         {/* Featured Projects */}
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="scroll-mt-24 border-t border-line py-14 sm:py-16"
+          className="scroll-mt-24 py-10 sm:py-14"
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -75,9 +96,13 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="projects-grid mt-8">
-            {PROJECTS.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {PROJECTS.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                priority={index < 2}
+              />
             ))}
           </div>
         </section>
@@ -98,42 +123,42 @@ export default function HomePage() {
             Experience
           </h2>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-8 space-y-5">
             {EXPERIENCES.map((exp) => (
               <article
                 key={`${exp.company}-${exp.period}`}
-                className="rounded-xl border border-line bg-surface p-6"
+                className="grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8 md:grid-cols-[15rem_1fr]"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-ink">
-                      {exp.role}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-medium text-ink-secondary">
-                      {exp.company} · {exp.type}
-                    </p>
-                  </div>
-                  <div className="font-mono text-xs text-ink-muted">
-                    <span>{exp.period}</span>
-                    <span className="mx-1.5" aria-hidden="true">
-                      ·
-                    </span>
-                    <span>{exp.location}</span>
-                  </div>
+                <div className="space-y-1.5 md:border-r md:border-line md:pr-6">
+                  <p className="font-mono text-xs font-semibold text-accent">
+                    {exp.period}
+                  </p>
+                  <p className="text-sm font-semibold text-ink">
+                    {exp.company}
+                  </p>
+                  <p className="font-mono text-xs text-ink-muted">
+                    {exp.type} · {exp.location}
+                  </p>
                 </div>
-                <p className="prose-pretty mt-3 text-sm leading-relaxed text-ink-secondary">
-                  {exp.summary}
-                </p>
-                <ul className="mt-3 space-y-1.5 text-sm text-ink-secondary">
-                  {exp.responsibilities.map((item) => (
-                    <li key={item} className="flex gap-2.5">
-                      <span className="mt-1 text-accent" aria-hidden="true">
-                        •
-                      </span>
-                      <span className="prose-pretty">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <div>
+                  <h3 className="font-serif text-2xl font-semibold text-ink">
+                    {exp.role}
+                  </h3>
+                  <p className="prose-pretty mt-2 text-sm leading-relaxed text-ink-secondary">
+                    {exp.summary}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-sm text-ink-secondary">
+                    {exp.responsibilities.map((item) => (
+                      <li key={item} className="flex gap-2.5">
+                        <span className="mt-1 text-accent" aria-hidden="true">
+                          •
+                        </span>
+                        <span className="prose-pretty">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>

@@ -4,6 +4,8 @@ export interface ProjectItem {
   subtitle: string;
   badge: string;
   pinned?: boolean;
+  screenshot: string;
+  screenshotAlt: string;
   summary: string;
   highlights: string[];
   stack: string[];
@@ -40,6 +42,9 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Personal English Learning & IELTS Band 7.5+ Studio",
     badge: "Personal Project · Live Demo",
     pinned: true,
+    screenshot: "/screenshots/ielts-go.png",
+    screenshotAlt:
+      "IELTS GO focus cockpit dashboard showing study streak, daily vocal affirmation, roadmap mastery, and vocabulary bank",
     summary:
       "A personal project I built to help myself learn English and practice for IELTS Band 7.5+ — combining a 3-part Speaking Lab, SM-2 + Feynman Vocabulary Bank, 14-stage grammar roadmap, and a 4-in-1 Immersion & Synthesis Studio.",
     highlights: [
@@ -61,29 +66,14 @@ export const PROJECTS: ProjectItem[] = [
       "Modular browser-first architecture (1-helpers.js through 8-sync.js) designed so I can study anytime offline without being blocked by missing API keys.",
   },
   {
-    id: "konsinyasi-umkm",
-    title: "Konsinyasi UMKM",
-    subtitle: "College Thesis Project — Consignment Operations App",
-    badge: "College Thesis · Laravel 13",
-    pinned: true,
-    summary:
-      "My undergraduate thesis (skripsi) project: a full-stack Laravel & MySQL operations platform for jajanan pasar UMKM — managing raw material purchases, product recipes, daily production, partner store distribution, and consignment return reconciliation.",
-    highlights: [
-      "Tracks raw material stock, multi-ingredient product recipes, and manual actual daily production yields.",
-      "Handles partner store distribution with stock validation, sellable vs. non-sellable returns, and automatic revenue calculation.",
-      "Computes simple profit (revenue minus raw material & operational spend), period reports, local charts, and rule-based production recommendations.",
-    ],
-    stack: ["PHP 8.3", "Laravel 13", "MySQL", "Vite", "PHPUnit"],
-    repoUrl: "https://github.com/amosrid/konsinyasiumkm",
-    architectureNote:
-      "Built as a college thesis (skripsi) single-admin operational system with clear financial boundaries, seedable demo data, and PHPUnit test coverage.",
-  },
-  {
     id: "jurnal-belajar-bahasa",
     title: "Jurnal Belajar Bahasa",
-    subtitle: "Personal Language Study & Vocabulary Log (xue-languanges)",
-    badge: "Personal Project · TypeScript",
-    pinned: false,
+    subtitle: "Personal Language Study & Vocabulary Tracker",
+    badge: "Personal Project · Live Demo",
+    pinned: true,
+    screenshot: "/screenshots/jurnal-belajar-bahasa.png",
+    screenshotAlt:
+      "Jurnal Belajar Bahasa workspace showing daily streak tracker, language switcher for English, Mandarin, and Japanese, and auto-pinyin vocabulary input",
     summary:
       "A personal web app I built to record and organize my language-learning lessons — supporting English, Mandarin (real-time Hanzi-to-Pinyin), Japanese (Romaji), and custom languages with daily vocabulary targets and a streak tracker.",
     highlights: [
@@ -100,8 +90,30 @@ export const PROJECTS: ProjectItem[] = [
       "Vitest",
     ],
     repoUrl: "https://github.com/amosrid/Jurnal-belajar-bahasa",
+    liveUrl: "https://jurnal-belajar-bahasa.vercel.app",
     architectureNote:
       "Combines client-side phonetic tooling and localStorage persistence with structured Supabase SQL migrations so I can log language lessons anywhere.",
+  },
+  {
+    id: "konsinyasi-umkm",
+    title: "Konsinyasi UMKM",
+    subtitle: "College Thesis Project — Consignment Operations App",
+    badge: "College Thesis · Laravel 13",
+    pinned: true,
+    screenshot: "/screenshots/konsinyasi-umkm.png",
+    screenshotAlt:
+      "Konsinyasi UMKM Laravel admin dashboard showing daily consignment KPIs, financial balance, and sales day analysis",
+    summary:
+      "My undergraduate thesis (skripsi) project: a full-stack Laravel & MySQL operations platform for jajanan pasar UMKM — managing raw material purchases, product recipes, daily production, partner store distribution, and consignment return reconciliation.",
+    highlights: [
+      "Tracks raw material stock, multi-ingredient product recipes, and manual actual daily production yields.",
+      "Handles partner store distribution with stock validation, sellable vs. non-sellable returns, and automatic revenue calculation.",
+      "Computes simple profit (revenue minus raw material & operational spend), period reports, local charts, and rule-based production recommendations.",
+    ],
+    stack: ["PHP 8.3", "Laravel 13", "MySQL", "Vite", "PHPUnit"],
+    repoUrl: "https://github.com/amosrid/konsinyasiumkm",
+    architectureNote:
+      "Built as a college thesis (skripsi) single-admin operational system with clear financial boundaries, seedable demo data, and PHPUnit test coverage.",
   },
   {
     id: "wp-deepseek-chatbot",
@@ -109,6 +121,9 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: "Mini Project · Internship Plugin Experiment",
     badge: "Internship Experiment · PHP",
     pinned: false,
+    screenshot: "/screenshots/wp-deepseek-chatbot.png",
+    screenshotAlt:
+      "WP DeepSeek AI Chatbot WordPress plugin preview showing the floating AI assistant widget and launcher button",
     summary:
       "A mini project I built while experimenting with WordPress plugin development during my Web Developer Internship at PT Bintang Putra Mobilindo (Jan–Apr 2025). The plugin worked end-to-end with DeepSeek via OpenRouter, though it remained an experiment and was not used in production.",
     highlights: [
