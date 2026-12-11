@@ -46,7 +46,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "trademind-crypto",
     title: "TradeMind Crypto",
-    subtitle: "AI Spot & Perpetual Futures Trading Journal (24/7 Analytics)",
+    subtitle: "AI Behavioral Analytics & Spot/Perp Crypto Trading Journal",
     badge: "Personal Project · Spot & Perp",
     pinned: true,
     screenshot: "/screenshots/trademind-crypto-1-dashboard.png",
@@ -75,11 +75,11 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "A 24/7 cryptocurrency trading journal supporting both Spot (1x) and Perpetual Futures (1x–50x Long/Short) — built with decimal.js precision for micro-cap tokens, notional fee & signed funding calculations, multi-provider live USDT pricing, and a Gemini AI coach.",
+      "Built from my own experience in crypto: in a 24/7 market, technical setups rarely fail on their own—traders lose to ego, FOMO, over-leverage, revenge trading, and inconsistent execution. I built TradeMind Crypto to confront that gap: a Spot and Perpetual Futures journal that tracks psychology alongside P/L so traders can see the exact USDT cost of breaking their own plan.",
     highlights: [
-      "Uses PostgreSQL Decimal and decimal.js so fees are accurately calculated on notional size (not margin) and micro-cap prices like PEPEUSDT render without scientific notation.",
-      "Anti-distortion breakdowns using capital-weighted ROE% and unlevered price return%, plus UTC-safe session classification (Asia, London, NY Overlap, NY Late) and decoupled isLiquidated flags.",
-      "Native-USDT live Spot price fetcher with automatic provider fallback (Binance Vision -> OKX -> KuCoin) and Prisma multi-schema isolation alongside TradeMind IDX.",
+      "Quantifying ego & inconsistency: separates entry psychology (Calm, FOMO, Revenge, Boredom), exit behavior (Disciplined, Panic, Greed, Hopium), and a strict Followed Plan flag so traders can measure how much undisciplined trades actually cost.",
+      "Exposing hidden crypto leaks: breaks down Spot (1x) vs. Perpetual Futures (1x–50x) across leverage tiers, liquidation events, and 24/7 trading sessions (Asia, London, NY Overlap, NY Late) using capital-weighted ROE% instead of misleading raw averages.",
+      "Exact accounting + AI behavioral coach: uses PostgreSQL Decimal and decimal.js for notional fees, signed funding payments, and micro-cap prices (PEPEUSDT), paired with multi-provider live USDT pricing (Binance Vision -> OKX -> KuCoin) and a Gemini AI coach that audits recurring discipline leaks.",
     ],
     stack: [
       "TypeScript",
@@ -91,7 +91,7 @@ export const PROJECTS: ProjectItem[] = [
       "Vitest",
     ],
     architectureNote:
-      "Shares a Supabase PostgreSQL instance safely via Prisma multiSchema (crypto schema) with strict Zod v4 timestamp-offset validation so 24/7 session analytics never drift across timezones.",
+      "Separates deterministic financial math (decimal.js + PostgreSQL Decimal) from probabilistic LLM reasoning: every USDT P/L, fee, funding cost, and behavioral leak is calculated strictly in code with unit tests first, so Gemini focuses purely on diagnosing ego and discipline patterns without ever hallucinating numbers.",
   },
   {
     id: "ielts-go",
