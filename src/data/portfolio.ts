@@ -44,56 +44,6 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "trademind-idx",
-    title: "TradeMind IDX",
-    subtitle: "AI Indonesian Equity (IDX) Trading Journal & Behavioral Analytics",
-    badge: "Personal Project · AI-Driven",
-    pinned: true,
-    screenshot: "/screenshots/trademind-idx-1-dashboard.png",
-    screenshotAlt:
-      "TradeMind IDX dashboard showing Net P/L, Win Rate, Profit Factor, Plan Adherence, and Equity Curve",
-    screenshots: [
-      {
-        src: "/screenshots/trademind-idx-1-dashboard.png",
-        alt: "TradeMind IDX dashboard showing deterministic KPIs and Equity Curve",
-        caption: "Dashboard & Equity Curve",
-      },
-      {
-        src: "/screenshots/trademind-idx-2-analytics.png",
-        alt: "TradeMind IDX behavioral charts comparing Entry/Exit Emotions, Plan Adherence, and Setup vs Holding Style",
-        caption: "Emotion & Plan Analytics",
-      },
-      {
-        src: "/screenshots/trademind-idx-3-journal.png",
-        alt: "TradeMind IDX trade journal table with IDX lot sizing, setup tags, and Close Position action",
-        caption: "IDX Trade Journal",
-      },
-      {
-        src: "/screenshots/trademind-idx-4-aicoach.png",
-        alt: "TradeMind IDX Gemini AI Behavioral Coach report showing Discipline Score, Top Strengths, and Behavioral Leaks",
-        caption: "Gemini AI Behavioral Coach",
-      },
-    ],
-    summary:
-      "An end-to-end Indonesian equity (IDX) trading journal and behavioral analytics app built with Next.js 15, Supabase PostgreSQL, and Gemini AI — combining deterministic Rupiah math (100-share lots + 0.15%/0.25% brokerage fees), live Yahoo Finance (.JK) lookup, CSV bulk import, and a 1-click 36-trade demo.",
-    highlights: [
-      "Deterministic integer-Rupiah analytics (Int/BigInt, zero Float) with single-source-of-truth derived Net P/L, Return %, and date-derived holding styles (Intraday, Swing, Position).",
-      "Decoupled entry psychology (Calm, FOMO, Revenge, Euphoric), exit psychology (Disciplined, Panic, Greed, Hopium), and trading plan adherence.",
-      "Gemini AI Behavioral Coach with compact portfolio digests, multi-model fallback chain, deterministic rule-based fallback, and 14 Vitest unit tests.",
-    ],
-    stack: [
-      "TypeScript",
-      "Next.js 15",
-      "Prisma",
-      "Supabase",
-      "Gemini AI",
-      "Recharts",
-      "Vitest",
-    ],
-    architectureNote:
-      "Separates deterministic financial math (unit-tested in src/lib/analytics.ts) from probabilistic LLM reasoning so monetary figures are never hallucinated or duplicated in PostgreSQL.",
-  },
-  {
     id: "trademind-crypto",
     title: "TradeMind Crypto",
     subtitle: "AI Spot & Perpetual Futures Trading Journal (24/7 Analytics)",
