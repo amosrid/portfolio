@@ -50,13 +50,13 @@ export default function HomePage() {
             <div>
               <dt className="font-mono text-xs text-ink-muted">Featured Work</dt>
               <dd className="mt-1 font-serif text-lg font-semibold text-ink">
-                4 Projects
+                {PROJECTS.length} Projects
               </dd>
             </div>
             <div>
               <dt className="font-mono text-xs text-ink-muted">Live Web Apps</dt>
               <dd className="mt-1 font-serif text-lg font-semibold text-ink">
-                2 Deployed
+                {PROJECTS.filter((p) => Boolean(p.liveUrl)).length} Deployed
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
