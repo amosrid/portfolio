@@ -75,7 +75,7 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     summary:
-      "Built from my own experience in crypto: in a 24/7 market, technical setups rarely fail on their own—traders lose to ego, FOMO, over-leverage, revenge trading, and inconsistent execution. I built TradeMind Crypto to confront that gap: a Spot and Perpetual Futures journal that tracks psychology alongside P/L so traders can see the exact USDT cost of breaking their own plan.",
+      "Born from my own experience in crypto: in a 24/7 market, technical setups rarely fail on their own—traders lose to ego, FOMO, over-leverage, revenge trading, and inconsistent execution. TradeMind Crypto confronts that gap as a Spot and Perpetual Futures journal that tracks psychology alongside P/L so traders can see the exact USDT cost of breaking their own plan.",
     highlights: [
       "Quantifying ego & inconsistency: separates entry psychology (Calm, FOMO, Revenge, Boredom), exit behavior (Disciplined, Panic, Greed, Hopium), and a strict Followed Plan flag so traders can measure how much undisciplined trades actually cost.",
       "Exposing hidden crypto leaks: breaks down Spot (1x) vs. Perpetual Futures (1x–50x) across leverage tiers, liquidation events, and 24/7 trading sessions (Asia, London, NY Overlap, NY Late) using capital-weighted ROE% instead of misleading raw averages.",
